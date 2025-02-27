@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="todo-mark">
+      <h1>To-Do Mark</h1>
+      <input type="text" id="search-todo" placeholder="Search..." />
+      <span class="material-symbols-outlined" id="search-btn"> search </span>
+      <div class="todo-things">
+        <span class="material-symbols-outlined" id="toggle-theme">
+          dark_mode
+        </span>
+        <span class="material-symbols-outlined" id="add-link">
+          add_circle
+        </span>
+      </div>
+    </div>
+
+    <div id="todo-list"></div>
+
+    <script src="todomark.js"></script>
+  </body>
+</html>
