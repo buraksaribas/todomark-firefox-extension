@@ -1,33 +1,71 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>To-Do List</title>
+    <title>TodoMark - Quick Notes</title>
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
     />
-
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <div class="todo-mark">
-      <h1>To-Do Mark</h1>
-      <input type="text" id="search-todo" placeholder="Search..." />
-      <span class="material-symbols-outlined" id="search-btn"> search </span>
-      <div class="todo-things">
-        <span class="material-symbols-outlined" id="toggle-theme">
-          dark_mode
-        </span>
-        <span class="material-symbols-outlined" id="add-link">
-          add_circle
-        </span>
+      <div class="title-group">
+        <div>
+          <h1>TodoMark</h1>
+          <p class="subtitle">Save tabs, notes and manage bookmarks quickly.</p>
+        </div>
+        <button
+          id="add-link"
+          class="icon-button primary"
+          title="Save current tab"
+        >
+          <span class="material-symbols-outlined">add_circle</span>
+        </button>
+      </div>
+
+      <div class="control-group">
+        <div class="search-group">
+          <input type="text" id="search-todo" placeholder="Search items..." />
+          <button id="search-btn" class="icon-button" title="Search">
+            <span class="material-symbols-outlined">search</span>
+          </button>
+        </div>
+        <div class="todo-things">
+          <span
+            class="material-symbols-outlined"
+            id="toggle-theme"
+            title="Toggle dark/light theme"
+          >
+            dark_mode
+          </span>
+          <span
+            class="material-symbols-outlined"
+            id="toggle-sync"
+            title="Toggle Firefox sync"
+          >
+            cloud_sync
+          </span>
+          <span
+            class="material-symbols-outlined"
+            id="clear-completed"
+            title="Delete completed items"
+          >
+            delete_sweep
+          </span>
+          <span
+            class="material-symbols-outlined"
+            id="clear-all"
+            title="Delete all items"
+          >
+            delete_forever
+          </span>
+        </div>
       </div>
     </div>
-
     <div id="todo-list"></div>
-
     <script src="todomark.js"></script>
   </body>
 </html>
