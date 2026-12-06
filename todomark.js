@@ -557,6 +557,10 @@ function setupListDelegation() {
       await toggleCompletionStatus(itemId);
     } else if (action === "delete") {
       await deleteItem(itemId);
+    } else if (action === "move-up") {
+      await moveItemByOffset(itemId, -1);
+    } else if (action === "move-down") {
+      await moveItemByOffset(itemId, 1);
     }
   });
 
@@ -670,6 +674,21 @@ async function persistDomOrder(orderedIds) {
 
   await saveTodoList(reordered);
   await renderTodoList();
+}
+
+async function moveItemByOffset(itemId, offset) {
+  const items = await loadTodoList();
+  const currentIndex = items.findIndex((item) => item.id === itemId);
+  if (currentIndex === -1) return;
+
+  const targetIndex = currentIndex + offset;
+  if (targetIndex < 0 || targetIndex >= items.length) return;
+
+  const [moved] = items.splice(currentIndex, 1);
+  items.splice(targetIndex, 0, moved);
+
+  const saved = await saveTodoList(items);
+  if (saved) await renderTodoList();
 }
 
 /* ---------------- CRUD Actions ---------------- */
@@ -1104,12 +1123,14 @@ async function renderTodoList() {
     return;
   }
 
-  visibleItems.forEach((todo) => {
-    listContainer.appendChild(createTodoItemElement(todo, canDrag));
+  visibleItems.forEach((todo, index) => {
+    listContainer.appendChild(
+      createTodoItemElement(todo, canDrag, index, visibleItems.length),
+    );
   });
 }
 
-function createTodoItemElement(todo, canDrag) {
+function createTodoItemElement(todo, canDrag, index, totalCount) {
   const item = document.createElement("div");
   item.className = `todo-item${todo.completed ? " completed" : ""}${canDrag ? "" : " no-drag"}`;
   item.draggable = canDrag;
@@ -1197,8 +1218,33 @@ function createTodoItemElement(todo, canDrag) {
   noteTextarea.value = todo.note || "";
   noteTextarea.setAttribute("aria-label", "Item note");
 
+  const reorderRow = document.createElement("div");
+  reorderRow.className = "item-reorder-row";
+
+  const moveUpBtn = document.createElement("button");
+  moveUpBtn.type = "button";
+  moveUpBtn.className = "reorder-btn";
+  moveUpBtn.dataset.action = "move-up";
+  moveUpBtn.disabled = !canDrag || index === 0;
+  moveUpBtn.setAttribute("aria-label", "Move item up");
+  moveUpBtn.appendChild(createSvgIcon("icon-arrow-up"));
+  moveUpBtn.appendChild(document.createTextNode("Up"));
+
+  const moveDownBtn = document.createElement("button");
+  moveDownBtn.type = "button";
+  moveDownBtn.className = "reorder-btn";
+  moveDownBtn.dataset.action = "move-down";
+  moveDownBtn.disabled = !canDrag || index === totalCount - 1;
+  moveDownBtn.setAttribute("aria-label", "Move item down");
+  moveDownBtn.appendChild(createSvgIcon("icon-arrow-down"));
+  moveDownBtn.appendChild(document.createTextNode("Down"));
+
+  reorderRow.appendChild(moveUpBtn);
+  reorderRow.appendChild(moveDownBtn);
+
   itemDetails.appendChild(urlInput);
   itemDetails.appendChild(noteTextarea);
+  itemDetails.appendChild(reorderRow);
 
   item.appendChild(itemTop);
   item.appendChild(itemDetails);
