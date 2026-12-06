@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "TodoMark",
-  "version": "1.1",
+  "version": "1.2",
   "description": "A simple to-do list extension for saving and managing URLs with sync support across devices",
 
   "icons": {
@@ -9,8 +9,7 @@
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage"],
-  "host_permissions": ["<all_urls>"],
+  "permissions": ["storage", "activeTab", "theme"],
   "browser_specific_settings": {
     "gecko": {
       "id": "{1d54d674-44cc-4bc6-bb61-c561da55b6cf}",
